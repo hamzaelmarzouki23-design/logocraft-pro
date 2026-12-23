@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogoCraft PRO v3 — Studio, Stickers & Signatures</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Black+Ops+One&family=Cinzel:wght@700;900&family=Dancing+Script:wght@700&family=Great+Vibes&family=Montserrat:wght@600;700;900&family=Orbitron:wght@700;900&family=Pacifico&family=Playfair+Display:wght@700;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Welcome Screen -->
+  <section id="welcome-screen" class="welcome-screen">
+    <div class="welcome-box">
+      <div class="pro-pill">STUDIO v3.0 • SMART ARTWORK</div>
+      <h1>LogoCraft PRO</h1>
+      <p>Pick your category — icons, shapes, and presets adapt automatically to your niche.</p>
+      <div class="category-grid">
+        <button class="cat-card" data-category="team">
+          <strong>Team &amp; Beasts</strong>
+          <span>Lions, Wolves, Tigers, Shields</span>
+        </button>
+        <button class="cat-card" data-category="brand">
+          <strong>Fashion &amp; Perfume</strong>
+          <span>Apparel, Fragrance, Luxury</span>
+        </button>
+        <button class="cat-card" data-category="app">
+          <strong>Space &amp; Tech</strong>
+          <span>Planets, Clouds, Bolts, AI</span>
+        </button>
+        <button class="cat-card" data-category="game">
+          <strong>Weapons &amp; Ships</strong>
+          <span>Axes, Swords, Galleons, Clans</span>
+        </button>
+        <button class="cat-card" data-category="event">
+          <strong>Events &amp; Cups</strong>
+          <span>Tournaments, Medals, Crests</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editor Screen -->
+  <div id="editor-screen" class="editor-screen hidden">
+    <header class="topbar">
+      <div class="brand-area">
+        <button id="back-btn" class="btn secondary">← Back</button>
+        <h2>LogoCraft <span class="mini-pro">v3</span></h2>
+        <select id="category-switch" class="cat-select" title="Switch Category">
+          <option value="team">Team &amp; Beasts</option>
+          <option value="brand">Fashion &amp; Perfume</option>
+          <option value="app">Space &amp; Tech</option>
+          <option value="game">Weapons &amp; Ships</option>
+          <option value="event">Events &amp; Cups</option>
+        </select>
+      </div>
+      <div class="export-actions">
+        <button id="random-btn" class="btn magic">Surprise Me</button>
+        <button id="download-png" class="btn primary">PNG</button>
+        <button id="download-jpg" class="btn secondary">JPG</button>
+        <button id="download-svg" class="btn secondary">SVG</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="tab-shape">Shape</button>
+          <button class="tab-btn" data-tab="tab-icon">Icons</button>
+          <button class="tab-btn" data-tab="tab-sticker">Sticker</button>
+          <button class="tab-btn" data-tab="tab-color">Colors</button>
+          <button class="tab-btn" data-tab="tab-sig">Sign</button>
+        </div>
+
+        <!-- Shape Tab -->
+        <div id="tab-shape" class="tab-panel active">
+          <div class="sidebar-group">
+            <h3>Logo Template (12)</h3>
+            <div id="templates-list" class="option-grid"></div>
+          </div>
+          <div class="sidebar-group">
+            <h3>Shape Style (6)</h3>
+            <div class="option-grid">
+              <button class="opt-btn style-btn active" data-style="solid">Solid</button>
+              <button class="opt-btn style-btn" data-style="outline">Outline</button>
+              <button class="opt-btn style-btn" data-style="double">Double Ring</button>
+              <button class="opt-btn style-btn" data-style="glass">Glass</button>
+              <button class="opt-btn style-btn" data-style="sticker">Sticker Cut</button>
+              <button class="opt-btn style-btn" data-style="cyber">Cyber Frame</button>
+            </div>
+          </div>
+          <div class="sidebar-group">
+            <h3>Decor &amp; Accents (10)</h3>
+            <div id="decor-list" class="option-grid"></div>
+          </div>
+        </div>
+
+        <!-- Icons Tab -->
+        <div id="tab-icon" class="tab-panel">
+          <div class="sidebar-group upload-box">
+            <h3>Custom Icon / Artwork</h3>
+            <label for="custom-icon-input" class="btn upload-btn">Upload PNG / SVG / JPG</label>
+            <input type="file" id="custom-icon-input" accept=".png,.jpg,.jpeg,.webp,.svg,image/*" hidden />
+            <div id="custom-icon-meta" class="upload-meta hidden">
+              <span id="custom-icon-name">custom-icon</span>
+              <button type="button" id="clear-custom-icon" class="mini-btn">Remove</button>
+            </div>
+          </div>
+          <div class="icon-toolbar">
+            <button id="filter-cat-btn" class="mini-btn active">For This Niche</button>
+            <button id="filter-all-btn" class="mini-btn">All (18)</button>
+          </div>
+          <div class="sidebar-group">
+            <h3>Built-in Artwork Library</h3>
+            <div id="icons-list" class="option-grid icons-grid"></div>
+          </div>
+          <div class="sidebar-group">
+            <label class="slider-label">Artwork Scale <span id="icon-size-val">150</span></label>
+            <input type="range" id="icon-size" min="80" max="230" value="150" />
+          </div>
+          <div class="sidebar-group">
+            <label class="slider-label">Vertical Offset (Y) <span id="icon-y-val">212</span></label>
+            <input type="range" id="icon-y" min="145" max="275" value="212" />
+          </div>
+        </div>
+
+        <!-- Sticker Tab -->
+        <div id="tab-sticker" class="tab-panel">
+          <div class="sidebar-group">
+            <label class="checkbox-row highlight-check">
+              <input type="checkbox" id="sticker-mode" />
+              <span>Die-Cut Sticker Border</span>
+            </label>
+          </div>
+          <div class="sidebar-group">
+            <label class="slider-label">Border Thickness <span id="sticker-width-val">14</span></label>
+            <input type="range" id="sticker-width" min="6" max="28" value="14" />
+          </div>
+          <div class="sidebar-group">
+            <label class="slider-label">Sticker Tilt (deg) <span id="sticker-tilt-val">0</span></label>
+            <input type="range" id="sticker-tilt" min="-14" max="14" value="0" />
+          </div>
+          <div class="sidebar-group">
+            <label class="slider-label" for="sticker-color">Border Color</label>
+            <input type="color" id="sticker-color" value="#ffffff" class="full-color" />
+          </div>
+          <div class="sidebar-group">
+            <label class="checkbox-row">
+              <input type="checkbox" id="sticker-gloss" checked />
+              <span>Vinyl Gloss Highlight</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Colors & FX Tab -->
+        <div id="tab-color" class="tab-panel">
+          <div class="sidebar-group">
+            <h3>Curated Palettes</h3>
+            <div id="palettes-list" class="palettes-grid"></div>
+          </div>
+          <div class="sidebar-group">
+            <label class="checkbox-row">
+              <input type="checkbox" id="use-gradient" checked />
+              <span>Enable Color Gradient</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="fx-glow" />
+              <span>Neon Glow</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="fx-shadow" checked />
+              <span>Deep Drop Shadow</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="fx-ribbon" />
+              <span>Underline Accent</span>
+            </label>
+            <label class="checkbox-row highlight-check">
+              <input type="checkbox" id="transparent-bg" />
+              <span>Transparent Background (PNG)</span>
+            </label>
+          </div>
+          <div class="sidebar-group">
+            <label class="slider-label">Title Size <span id="text-size-val">42</span></label>
+            <input type="range" id="text-size" min="24" max="62" value="42" />
+          </div>
+          <div class="sidebar-group">
+            <label class="slider-label">Letter Spacing <span id="letter-space-val">3</span></label>
+            <input type="range" id="letter-space" min="0" max="12" value="3" />
+          </div>
+        </div>
+
+        <!-- Signature Tab -->
+        <div id="tab-sig" class="tab-panel">
+          <div class="sidebar-group">
+            <label class="checkbox-row highlight-check">
+              <input type="checkbox" id="sig-enabled" />
+              <span>Show Artist Signature</span>
+            </label>
+          </div>
+          <div class="sidebar-group">
+            <label class="slider-label" for="sig-text">Signature Text</label>
+            <input type="text" id="sig-text" class="full-input" value="by Hamza" maxlength="24" />
+          </div>
+          <div class="sidebar-group">
+            <h3>Signature Font</h3>
+            <div class="option-grid">
+              <button class="opt-btn sig-style-btn active" data-sig="Great Vibes">Classic</button>
+              <button class="opt-btn sig-style-btn" data-sig="Dancing Script">Flow</button>
+              <button class="opt-btn sig-style-btn" data-sig="Pacifico">Brush</button>
+              <button class="opt-btn sig-style-btn" data-sig="Cinzel">Stamp</button>
+            </div>
+          </div>
+          <div class="sidebar-group">
+            <h3>Position</h3>
+            <div class="option-grid">
+              <button class="opt-btn sig-pos-btn active" data-pos="br">Bottom Right</button>
+              <button class="opt-btn sig-pos-btn" data-pos="bl">Bottom Left</button>
+              <button class="opt-btn sig-pos-btn" data-pos="bc">Bottom Center</button>
+              <button class="opt-btn sig-pos-btn" data-pos="tr">Top Right</button>
+            </div>
+          </div>
+          <div class="sidebar-group">
+            <label class="slider-label">Signature Size <span id="sig-size-val">26</span></label>
+            <input type="range" id="sig-size" min="16" max="42" value="26" />
+          </div>
+          <div class="sidebar-group">
+            <label class="checkbox-row">
+              <input type="checkbox" id="sig-underline" checked />
+              <span>Artist Flourish Line</span>
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <main class="canvas-area">
+        <div class="canvas-frame">
+          <svg id="logo-svg" viewBox="0 0 512 512" width="470" height="470" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </main>
+    </div>
+
+    <footer class="bottom-bar">
+      <div class="control">
+        <label for="main-text">Main Title</label>
+        <input type="text" id="main-text" value="MAISON SOL" maxlength="22" />
+      </div>
+      <div class="control">
+        <label for="sub-text">Tagline</label>
+        <input type="text" id="sub-text" value="HAUTE STUDIO" maxlength="30" />
+      </div>
+      <div class="control">
+        <label for="primary-color">Primary</label>
+        <input type="color" id="primary-color" value="#f59e0b" />
+      </div>
+      <div class="control">
+        <label for="secondary-color">Gradient</label>
+        <input type="color" id="secondary-color" value="#ec4899" />
+      </div>
+      <div class="control">
+        <label for="accent-color">Core Fill</label>
+        <input type="color" id="accent-color" value="#111827" />
+      </div>
+      <div class="control">
+        <label for="bg-color">Background</label>
+        <input type="color" id="bg-color" value="#070b14" />
+      </div>
+      <div class="control">
+        <label for="font-select">Font</label>
+        <select id="font-select">
+          <option value="Cinzel, serif">Cinzel (Luxury)</option>
+          <option value="Montserrat, sans-serif">Montserrat (Pro)</option>
+          <option value="Bebas Neue, sans-serif">Bebas Neue (Sports)</option>
+          <option value="Orbitron, sans-serif">Orbitron (Sci-Fi)</option>
+          <option value="Black Ops One, sans-serif">Black Ops (Gaming)</option>
+          <option value="Playfair Display, serif">Playfair (Editorial)</option>
+          <option value="Space Mono, monospace">Space Mono (Code)</option>
+          <option value="Pacifico, cursive">Pacifico (Brush)</option>
+        </select>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
